@@ -12,8 +12,16 @@ Gather Intel amendments (the book merges them), Orbital Decay (in a table, same
 5+), and 14.1.21 Reinforced Armour, where the FAQ and the rulebook disagree (see
 REVIEW below).
 
+What is kept
+------------
+Only the questions TTCombat marks as new to the current edition of the
+document (printed in blue; earlier answers are green), and of those only the
+ones whose answer is not already written in the rulebook or on the card in
+question.
+
 What is left out, and why
 -------------------------
+  * Every green question: answered in an earlier edition of the FAQ.
   * Anything TTCombat struck through. The PDF marks a withdrawn entry with a
     strikethrough (a thin horizontal rule drawn across the text) and usually an
     "r1.x" prefix. pdftotext loses the rule, so lines are read with PyMuPDF and
@@ -25,6 +33,8 @@ What is left out, and why
     questions, not rules.
   * OMIT below: answers still printed as current that the 2.4.1 rulebook now
     contradicts. Each names the section that overrules it.
+  * ALREADY below: blue answers the rulebook or a card already gives. Each
+    names where.
   * A question printed twice with the same answer appears once.
 
 Everything kept is copied, not paraphrased.
@@ -62,6 +72,47 @@ OMIT = {
     "How much of an attack can a Shield Save be used against, a single weapon, or the entire attack?":
         "Asks about declaring Shield saves per attack; 14.1.16 replaced that with a shields token raised at the start of an activation.",
 }
+
+# Blue questions whose answer the app already shows: question prefix -> where.
+# Matched on letters and digits only, so curly quotes and dashes don't matter.
+ALREADY = {
+    "Is a Space Station a City?":
+        "Rulebook 11 Dropsites: Dropsites are either Space Stations or Cities.",
+    "How do modifiers work?":
+        "Rulebook 2.1.1 Dice Roll Modifiers: total every modifier before rolling, never better than 2+ or worse than 6+.",
+    "When a Ship in Atmosphere moves, does it move 2":
+        "Rulebook 3.1.2.1 Atmospheric Penalties, Drag: a Ship in Atmosphere moves at most 2 inches.",
+    "When I move a Group and a Ship is directly in front of it":
+        "Rulebook 7.2 Move: Ships move through other Ships, and only stop short when there is no room within the Order's distance.",
+    "Can you choose an Order which you know will cause Ships to move out of coherency":
+        "Rulebook 3.2.1.2 Coherency: a Group may not end its movement out of Coherency if it is possible not to.",
+    "Do you have to re-roll all dice in the hit roll when using the Scourge Point Blank Death":
+        "The Point Blank Death card: re-roll the hit roll for all weapons assigned to that enemy Group.",
+    "Does Esoteric Ammunition increase the Critical value":
+        "The Esoteric Ammunition card: a weapon that already has Critical raises its X value by 1.",
+    "If a Crippled Ship is brought back above half Hull":
+        "Rulebook 7.3.6 Roll for Crippling Effects: a Crippled Ship stays Crippled for the rest of the game.",
+    "When I have to deploy Battalions to a Dropsite, can I put them on a Feature":
+        "Rulebook 7.4.1 Deploying Battalions: you may deploy them to a specific Feature on that Dropsite.",
+    "Do you have to deal all of the damage to a dropsite for the Priority Target":
+        "Rulebook 11.1 Control and Contest: the player that destroys a Dropsite has Levelled it.",
+    "What happens when an opponent destroys a dropsite you have chosen for the Priority Target":
+        "Rulebook 11.1 and 12.3.2: Priority Target scores a Dropsite you Levelled, and only the player that destroys it Levels it.",
+    "Do you roll each dice for a Burnthrough-X weapon":
+        "Rulebook 14.2.7 Burnthrough-X: roll attacks separately for each Burnthrough Weapon.",
+}
+
+NEW_COLOUR = 0x0092C8  # TTCombat's blue: "new to that edition of this document"
+
+
+def letters(s):
+    return re.sub(r"[^a-z0-9]+", "", s.lower())
+
+
+def already(heading):
+    h = letters(heading)
+    return next((k for k in ALREADY if h.startswith(letters(k))), None)
+
 
 # Kept, but worth a person's look.
 REVIEW = {
@@ -122,7 +173,7 @@ def lines_in_order(doc):
                     "page": pno, "col": 0 if bb.x0 < mid - 5 else 1, "y": bb.y0, "y1": bb.y1,
                     "text": "".join(s["text"] for s in line["spans"]),
                     "font": first["font"], "size": round(first["size"], 1),
-                    "white": first["color"] == 0xFFFFFF, "struck": is_struck(bb, rules),
+                    "white": first["color"] == 0xFFFFFF, "color": first["color"], "struck": is_struck(bb, rules),
                 })
         out.sort(key=lambda l: (l["col"], l["y"]))
         yield from out
@@ -140,7 +191,7 @@ def kind_of(l):
 
 def extract(pdf):
     doc = fitz.open(pdf)
-    groups, report = [], {"struck": 0, "omitted": [], "dupes": []}
+    groups, report = [], {"struck": 0, "omitted": [], "dupes": [], "older": 0, "already": set()}
     started = False
     group = sub = q = None
     para, prev = None, None
@@ -164,9 +215,16 @@ def extract(pdf):
         target = sub if sub is not None else group
         why = OMIT_GROUPS.get(group["heading"]) if group else None
         why = why or OMIT.get(heading)
+        hit = already(heading)
+        if hit and not why:
+            report["already"].add(hit)
+            why = "Already in the app. " + ALREADY[hit]
+        is_new = q.pop("new")
         key = (heading, json.dumps(q["body"], ensure_ascii=False))
         if why:
             report["omitted"].append({"q": heading, "why": why})
+        elif not is_new:
+            report["older"] += 1
         elif key in seen:
             report["dupes"].append(heading)
         elif target is not None and q["body"]:
@@ -210,7 +268,7 @@ def extract(pdf):
                 q["heading"] += (" " if not q["heading"].endswith("-") else "") + text.strip()
             else:
                 flush_q()
-                q = {"heading": text.strip(), "body": [], "children": []}
+                q = {"heading": text.strip(), "body": [], "children": [], "new": l["color"] == NEW_COLOUR}
         else:
             if q is None:
                 continue
@@ -238,7 +296,7 @@ def extract(pdf):
     for g in groups:
         g["children"] = [c for c in g["children"] if c.get("body") or c.get("children")]
     matched = {o["q"] for o in report["omitted"]}
-    report["unmatched_omit"] = [q for q in OMIT if q not in matched]
+    report["unmatched_omit"] = [q for q in OMIT if q not in matched] +         [k for k in ALREADY if k not in report["already"]]
     return groups, report
 
 
@@ -253,10 +311,12 @@ def main():
     data = {
         "game": "Dropfleet Commander", "book": "FAQ and Errata", "version": VERSION,
         "source": a.pdf.replace("\\", "/").rsplit("/", 1)[-1], "generator": "scripts/extract-rules-faq.py",
-        "verbatim": True, "omitted": report["omitted"], "review": REVIEW, "groups": groups,
+        "verbatim": True, "kept": "Questions new to this edition (blue) whose answer the rulebook and cards do not already give.",
+        "omitted": report["omitted"], "review": REVIEW, "groups": groups,
     }
     print(f"{len(groups)} groups, {qs} questions kept, {len(report['omitted'])} omitted, "
-          f"{report['struck']} struck lines dropped, {len(report['dupes'])} duplicates")
+          f"{report['older']} older (green) dropped, {report['struck']} struck lines dropped, "
+          f"{len(report['dupes'])} duplicates")
     for d in report["dupes"]:
         print("  duplicate:", d)
     if report["unmatched_omit"]:

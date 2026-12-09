@@ -9427,8 +9427,8 @@ let activeGroupId = null;
   // the builder's own feature history. Newest first.
   const CHANGELOG = [
     { date: '2026-12-09', title: 'TTCombat FAQ in Interactive Rules', items: [
-      'Interactive Rules: TTCombat’s FAQ v1.4.1 follows chapter 14, 140 answers in its own groups from Core Rules to Fleet Space Stations, linked to the rulebook like the chapters are.',
-      'Left out: the answers TTCombat has struck through, the product questions, and 7 answers the 2.4.1 rulebook now contradicts (Wing forming, damage allocation, Status tokens and Shield saves).'
+      'Interactive Rules: a new FAQ section after chapter 14 holds the 21 answers TTCombat added in FAQ v1.4 that the rulebook and cards don’t already give.',
+      'Left out: answers from earlier FAQ editions, ones TTCombat has struck through, 12 the rulebook or a card already gives, and 7 the 2.4.1 rulebook now contradicts.'
     ] },
     { date: '2026-12-09', title: 'End Round, objectives in Play mode, Overcharge in the side calculator', items: [
       'Play mode: End Round moves the round counter on, up to 6. It used to clear the activations and leave the round where it was.',

@@ -8,16 +8,19 @@ of what changed between stats PDFs.
 ### 2026-12-09: TTCombat FAQ in Interactive Rules
 
 - **FAQ chapter.** `data/rules-faq.json`, lifted by `scripts/extract-rules-faq.py`
-  from `Dropfleet_Commander_FAQ_v1.4.1.pdf`: 140 questions in TTCombat's own
-  groups, after chapter 14 in Interactive Rules on desktop and mobile, with the
-  same section and keyword links as the rulebook.
+  from `Dropfleet_Commander_FAQ_v1.4.1.pdf`: the 21 questions TTCombat marks as
+  new to v1.4 (printed blue) whose answer the rulebook and cards don't already
+  give, in TTCombat's own groups, after chapter 14 in Interactive Rules on
+  desktop and mobile.
 - **Errata half not added.** 116 of its 120 replacement texts are already word
   for word in the 2.4.1 rulebook the app reproduces.
-- **Left out.** Every struck-through answer (TTCombat's withdrawn ones, three of
-  them with no "r1.x" mark), the 3 product questions, a repeated Halsey
-  question, and 7 answers the 2.4.1 rulebook contradicts: forming and dividing
-  Wings (8.3.2 to 8.3.4), who allocates damage (7.3.5), Status tokens (14.2.27)
-  and Shield saves (14.1.16). The JSON lists each with its reason.
+- **Left out.** The 108 answers from earlier FAQ editions (printed green), every
+  struck-through answer (three of them with no "r1.x" mark), the 3 product
+  questions, 12 new answers the rulebook or a card already gives (modifiers,
+  Atmosphere drag, Coherency, Crippled, Priority Target and others), and 7
+  answers the 2.4.1 rulebook contradicts: forming and dividing Wings (8.3.2 to
+  8.3.4), who allocates damage (7.3.5), Status tokens (14.2.27) and Shield saves
+  (14.1.16). The JSON lists each left-out new answer with its reason.
 - **For a person to settle.** 14.1.21 Reinforced Armour reads differently in the
   FAQ errata (criticals need 1 more) and the rulebook (criticals only on 3 above
   Lock). Same for a plain weapon, different for one that already crits early.
