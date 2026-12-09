@@ -3412,3 +3412,26 @@ h5.rules-h, h6.rules-h { font-size: 13px; font-family: var(--font-body, inherit)
 /* Abilities Table rows still to pick from on the printed sheet. */
 .pr-check-inline { display: inline-block; vertical-align: -1px; }
 .pr-abil-on td { background: rgba(184, 147, 46, 0.08); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* Play: the fleet's Secondary Objectives (issue #12). Names in the summary,
+   full text below; folding keeps the names on show. */
+.play-objectives {
+  margin: var(--sp-s) var(--sp-m) 0; border: 1px solid var(--stroke1);
+  border-radius: var(--radius-md); background: var(--paper-alt);
+}
+.play-obj-summary {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  padding: 8px 12px; min-height: 40px; cursor: pointer;
+}
+.play-obj-label { font-size: 11px; font-weight: var(--weight-bold); letter-spacing: .06em; text-transform: uppercase; color: var(--fg2); }
+.play-obj-chip { font-size: 13px; font-weight: var(--weight-semibold); color: var(--navy); }
+.play-obj-chip + .play-obj-chip::before { content: "and "; font-weight: normal; color: var(--fg2); }
+.play-objectives[open] .play-obj-chip { display: none; }
+.play-obj-list { padding: 0 12px 10px; }
+.play-obj-item + .play-obj-item { margin-top: 8px; }
+.play-obj-name { font-weight: var(--weight-bold); color: var(--navy); margin-bottom: 2px; }
+.play-obj-desc { font-size: var(--text-caption1); color: var(--fg2); line-height: 1.5; }
+.play-obj-summary { list-style: none; }
+.play-obj-summary::-webkit-details-marker { display: none; }
+.play-obj-summary::after { content: "\25B8"; margin-left: auto; color: var(--fg2); }
+.play-objectives[open] .play-obj-summary::after { transform: rotate(90deg); }

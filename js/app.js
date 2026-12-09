@@ -8795,6 +8795,23 @@ let activeGroupId = null;
     openModal('modal-play-abilities');
   }
 
+  // The two Secondary Objectives chosen in the builder, in view during the game
+  // (issue #12). Names stay on show when folded; the fold is remembered per device.
+  let _playObjFolded = false;
+  try { _playObjFolded = localStorage.getItem('dfc_play_obj_folded') === '1'; } catch (e) {}
+  function playObjectivesHtml() {
+    const sel = (playFleet && playFleet.secondaryObjectives) || [];
+    const chosen = ((rawFleetData && rawFleetData.secondaryObjectives) || []).filter(o => sel.includes(o.name));
+    if (!chosen.length) return '';
+    return `<details class="play-objectives"${_playObjFolded ? '' : ' open'} ontoggle="App.playObjFold(!this.open)">
+      <summary class="play-obj-summary"><span class="play-obj-label">Secondary Objectives</span>${chosen.map(o => `<span class="play-obj-chip">${esc(o.name)}</span>`).join('')}</summary>
+      <div class="play-obj-list">${chosen.map(o => `<div class="play-obj-item"><div class="play-obj-name">${esc(o.name)}</div><div class="play-obj-desc">${esc(o.description)}</div></div>`).join('')}</div>
+    </details>`;
+  }
+  function playObjFold(folded) {
+    _playObjFolded = !!folded;
+    try { localStorage.setItem('dfc_play_obj_folded', folded ? '1' : '0'); } catch (e) {}
+  }
   function renderPlayMode() {
     const el = document.getElementById('view-play');
     if (!playFleet || !playState) { el.innerHTML = '<div class="play-empty">No fleet loaded.</div>'; return; }
@@ -8851,6 +8868,7 @@ let activeGroupId = null;
           <button class="play-end-round-btn" onclick="App.playEndRound()">End Round</button>
         </div>
       </div>
+      ${playObjectivesHtml()}
       ${toolbar}
       <div class="play-bgs">${bgCards}</div>`;
   }
@@ -9266,9 +9284,13 @@ let activeGroupId = null;
     playState.round = Math.max(1, Math.min(6, playState.round + delta));
     savePlayState(); renderPlayMode();
   }
+  // End Round closes the round: every Group may activate again and the counter
+  // moves on (issue #11: it used to clear activations and leave the round where it was).
+  // Round 6 is the last, so it stays there.
   function playEndRound() {
     if (!playState) return;
     Object.values(playState.battlegroups).forEach(b => { b.activated = false; });
+    playState.round = Math.min(6, (playState.round || 1) + 1);
     savePlayState(); renderPlayMode();
   }
   function playChangeVP(delta) {
@@ -9369,6 +9391,11 @@ let activeGroupId = null;
   // this is the maintainer's best-effort interpretation of edition changes plus
   // the builder's own feature history. Newest first.
   const CHANGELOG = [
+    { date: '2026-12-09', title: 'End Round, objectives in Play mode, Overcharge in the side calculator', items: [
+      'Play mode: End Round moves the round counter on, up to 6. It used to clear the activations and leave the round where it was.',
+      'Play mode: your two Secondary Objectives sit above the Groups, in full. Click the bar to fold them down to their names.',
+      'Calculator: a weapon with Overcharge has an Overcharging tick in the builder\u2019s side calculator, which doubles its Damage. Sustained Fire weapons get a Sustaining tick the same way.'
+    ] },
     { date: '2026-12-09', title: 'Civilian Ships update', items: [
       'New ship: A.R.V. Kepler 9, 135 pts (any fleet). Its Hubble Observation Craft launch assets and the Civilian Ship picker are included.'
     ] },
@@ -12306,7 +12333,7 @@ let activeGroupId = null;
     openShipSelectModal, filterCategory, toggleShipFilter, toggleMiscShips, toggleBuildableFilter, clearShipFilters, searchShips, clearShipSearch, addShipToGroup, addSameShip, removeLastShip, removeShip, sortShips, changeLoadout, changeFlagshipLoadout, changeFeature, addSystem, removeSystem, toggleSystem,
     openAdmiralModal, addGenericAdmiral, addFactionAdmiral, addFamousAdmiral, addFamousAdmiralFromPicker, removeAdmiral, toggleAdmiralAbility, assignAdmiralShip,
     openStationModal, selectStation, removeStation, addStationSystem, removeStationSystem, openStationArmaments,
-    openPlayMode, playToggleReorder, playMoveGroup, playToggleCollapse, playCollapseAll, showPlayPassInfo, openPlayAbilities, playChangeRound, playEndRound, playChangeVP, playChangeOppVP, playSpikeChange, playSetOrder, playSetOrderAndShow, playOrderDown, playOrderMove, playOrderUp, playOrderCancel, playToggleActivation, playHullChange, playCripChange, playCripToggle, playToggleCripPanel, playToggleFire, playTogglePower, playCorruptorChange,
+    openPlayMode, playToggleReorder, playMoveGroup, playToggleCollapse, playCollapseAll, showPlayPassInfo, openPlayAbilities, playChangeRound, playEndRound, playObjFold, playChangeVP, playChangeOppVP, playSpikeChange, playSetOrder, playSetOrderAndShow, playOrderDown, playOrderMove, playOrderUp, playOrderCancel, playToggleActivation, playHullChange, playCripChange, playCripToggle, playToggleCripPanel, playToggleFire, playTogglePower, playCorruptorChange,
     toggleSidebar, printFleet,
     shareFleet, copyShareURL, copyShareText, copyShareJSON, importSharedFleet, importFleetFromClipboard, doImportFromText, openLastImported,
     openSettings, openChangelog, toggleSetting, setTheme, updateFleetDescription, exportAllFleets,
