@@ -14670,7 +14670,7 @@
 }
 },
 "Civilian_Ships_Scenarios": {
-"file": "Civilian_Ships_Scenarios_261104.pdf",
+"file": "Civilian_Ships_Scenarios_261201.pdf",
 "cards": {
 "hyperyachtsomniferum": {
 "name": "Hyperyacht Somniferum",
@@ -15010,9 +15010,58 @@
 "lore": "9cf56f2103de",
 "famous": "8f90706b3e89"
 },
+"arvkepler9": {
+"name": "A.R.V. Kepler 9",
+"page": 16,
+"sig": "152363ceb384",
+"cost": 135,
+"stats": {
+"thrust": "8\"",
+"scan": "10\"",
+"sig": "4\"",
+"hull": "11",
+"es": "5+",
+"ks": "5+",
+"bs": "6+",
+"g": "1-2",
+"special": "Boardable, Civilian Transport, Mercenary (All)"
+},
+"weapons": [
+{
+"name": "Deterrence Missiles",
+"arc": "F/S",
+"attack": "4",
+"lock": "3+",
+"damage": "1",
+"type": "K",
+"special": "Close Action"
+},
+{
+"name": "Disruptive Scanning Array",
+"arc": "F/S",
+"attack": "3",
+"lock": "3+",
+"damage": "0",
+"type": "E",
+"special": "Critical-1, Penetrator, Status"
+}
+],
+"loads": [
+{
+"name": "Hubble Observation Craft",
+"launch": "2",
+"special": "-"
+}
+],
+"rules": {
+"Hubble Observation Craft": "e59d6ff385a4"
+},
+"lore": "6fa4ae87598e",
+"famous": "0d5e175f2b43"
+},
 "dhtypepenaltransport": {
 "name": "DH-Type Penal Transport",
-"page": 16,
+"page": 17,
 "sig": "c0b851cfb8ef",
 "cost": 123,
 "stats": {
@@ -15055,7 +15104,7 @@
 },
 "jahtarstartrader": {
 "name": "Jah’tar Startrader",
-"page": 17,
+"page": 18,
 "sig": "f81aecfbcdda",
 "cost": 108,
 "stats": {
@@ -15079,7 +15128,7 @@
 },
 "mtypebarge": {
 "name": "M-Type Barge",
-"page": 18,
+"page": 19,
 "sig": "221816e149d5",
 "cost": 90,
 "stats": {
@@ -15122,7 +15171,7 @@
 },
 "obv64oblivionbarge": {
 "name": "OBV-64 Oblivion Barge",
-"page": 20,
+"page": 21,
 "sig": "7b1fe2a02aa8",
 "cost": 125,
 "stats": {
@@ -15163,7 +15212,7 @@
 },
 "argonaut": {
 "name": "Argonaut",
-"page": 21,
+"page": 22,
 "sig": "281cced9cb15",
 "cost": 112,
 "stats": {
@@ -15207,7 +15256,7 @@
 },
 "type87terminusharvester": {
 "name": "Type-87 Terminus Harvester",
-"page": 22,
+"page": 23,
 "sig": "420ee252ba87",
 "cost": 200,
 "stats": {
@@ -15243,7 +15292,7 @@
 },
 "vx22flenser": {
 "name": "VX-22 Flenser",
-"page": 23,
+"page": 24,
 "sig": "f446fb2c941a",
 "cost": 45,
 "stats": {
@@ -15279,7 +15328,7 @@
 },
 "prk91provenanceark": {
 "name": "PRK-91 Provenance Ark",
-"page": 24,
+"page": 25,
 "sig": "d6ac7cb562d9",
 "cost": 400,
 "stats": {

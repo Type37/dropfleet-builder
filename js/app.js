@@ -9369,6 +9369,9 @@ let activeGroupId = null;
   // this is the maintainer's best-effort interpretation of edition changes plus
   // the builder's own feature history. Newest first.
   const CHANGELOG = [
+    { date: '2026-12-09', title: 'Civilian Ships update', items: [
+      'New ship: A.R.V. Kepler 9, 135 pts (any fleet). Its Hubble Observation Craft launch assets and the Civilian Ship picker are included.'
+    ] },
     { date: '2026-11-24', title: 'New Orleans crew', items: [
       'Lore: the New Orleans Strike Carrier lists its permanent UCMF crew, 200 in all: Admiralty Staff, Colonial Marines, Fleet Air Arm aircrew and the rest of the ship\u2019s company.'
     ] },
