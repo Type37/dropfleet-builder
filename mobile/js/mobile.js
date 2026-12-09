@@ -26,6 +26,7 @@
   const FACTIONS = {};         // raw faction JSON keyed by faction key
   let RULES_DB = {};           // shared rules glossary
   let rulesWiki = null;        // verbatim rulebook tree from ../data/rules-wiki.json (lazy)
+  let rulesFaq = null;         // TTCombat's current FAQ answers from ../data/rules-faq.json (lazy)
   let SECONDARY_OBJECTIVES = []; // [{name, description}], pick 2 per game
   let EDITION = null; // {month, file}: the newest TTCombat file the data was built from
   let STATION_ARMAMENTS = null;  // universal Fleet Space Station armaments/upgrades
@@ -1031,6 +1032,23 @@
     </section>`;
   }
 
+  // TTCombat's FAQ (../data/rules-faq.json), mirroring the desktop faqNode: a
+  // group may hold named subgroups (one ship); a node with a body is a question.
+  function mFaqNode(node, depth) {
+    const lvl = Math.min(depth + 2, 6);
+    if ((node.body || []).length) {
+      return `<div class="rules-faq-q" id="rules-sec-${esc(node.id)}">
+        <h${lvl} class="rules-h rules-faq-h">${esc(node.heading)}</h${lvl}>${mBody(node.body)}</div>`;
+    }
+    return `<div class="rules-sub rules-sub-d${depth}" id="rules-sec-${esc(node.id)}">
+      <h${lvl} class="rules-h">${esc(node.heading)}</h${lvl}>${(node.children || []).map(c => mFaqNode(c, depth + 1)).join('')}</div>`;
+  }
+  function mFaqChapterHtml() {
+    const groups = (rulesFaq && rulesFaq.groups) || [];
+    if (!groups.length) return '';
+    return `<section class="rules-chapter" id="rules-sec-faq"><h2 class="rules-chapter-title"><span class="rules-chapter-n"></span>FAQ</h2>${groups.map(g => mFaqNode(g, 1)).join('')}</section>`;
+  }
+
   async function renderMobileRules() {
     const el = document.getElementById('rules-container');
     if (!el) return;
@@ -1039,11 +1057,17 @@
       try { rulesWiki = await (await fetch('../data/rules-wiki.json')).json(); }
       catch (e) { console.error('rules wiki load failed', e); rulesWiki = { chapters: [], edition: '' }; }
     }
+    if (!rulesFaq) {
+      try { rulesFaq = await (await fetch('../data/rules-faq.json')).json(); }
+      catch (e) { console.error('rules FAQ load failed', e); rulesFaq = { groups: [] }; }
+    }
     const chapters = rulesWiki.chapters || [];
+    const faqHtml = mFaqChapterHtml();
     const pills = chapters.map(ch =>
       `<button class="rules-pill" onclick="App.jumpMobileRules('${esc(ch.id)}')"><span class="rules-pill-n">${esc(ch.number)}</span>${esc(ch.heading)}</button>`).join('')
+      + (faqHtml ? `<button class="rules-pill" onclick="App.jumpMobileRules('faq')"><span class="rules-pill-n"></span>FAQ</button>` : '')
       + `<button class="rules-pill" onclick="App.jumpMobileRules('tokens')"><span class="rules-pill-n"></span>Tokens</button>`;
-    const doc = chapters.map(mChapter).join('')
+    const doc = chapters.map(mChapter).join('') + faqHtml
       + `<section class="rules-chapter" id="rules-sec-tokens"><h2 class="rules-chapter-title"><span class="rules-chapter-n"></span>Tokens</h2>${mobileTokensHtml()}</section>`;
     el.innerHTML = `
       <div class="rules-intro">
@@ -5177,6 +5201,10 @@
   // What's New — TTCombat publishes no official changelog, so this is the
   // maintainer's interpretation. Mirrors the desktop changelog.
   const CHANGELOG = [
+    { date: '2026-12-09', title: 'TTCombat FAQ in Interactive Rules', items: [
+      'Interactive Rules: TTCombat’s FAQ v1.4.1 follows chapter 14, 140 answers in its own groups from Core Rules to Fleet Space Stations, linked to the rulebook like the chapters are.',
+      'Left out: the answers TTCombat has struck through, the product questions, and 7 answers the 2.4.1 rulebook now contradicts (Wing forming, damage allocation, Status tokens and Shield saves).'
+    ] },
     { date: '2026-12-09', title: 'End Round and objectives in Play mode', items: [
       'Play mode: End Round moves the round counter on, up to 6. It used to clear the activations and leave the round where it was.',
       'Play mode: your two Secondary Objectives sit above the Groups, in full. Tap the bar to fold them down to their names.'

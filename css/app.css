@@ -8065,6 +8065,10 @@ h5.rules-h, h6.rules-h { font-size: 15px; font-family: var(--font-body); font-we
 /* The section number leads each heading in a faint navy chip, sized to its level. */
 .rules-h-n { font-variant-numeric: tabular-nums; color: var(--navy); font-weight: 800; font-size: .86em; }
 .rules-h-extra { margin-top: var(--sp-lg); }
+/* FAQ questions: a bold body-size line in sentence case as printed, so a long
+   question reads as a question rather than an uppercase label. */
+.rules-faq-q { scroll-margin-top: 60px; margin-top: var(--sp-lg); }
+.rules-faq-q > .rules-faq-h { display: block; font-family: var(--font-body); font-size: 18px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--ink); line-height: 1.4; margin: 0 0 var(--sp-xs); }
 
 .rules-p { margin: 0 0 var(--sp-lg); font-size: 18px; line-height: 1.7; color: var(--ink-soft); }
 .rules-p strong { color: var(--ink); font-weight: 700; }

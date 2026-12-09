@@ -3344,6 +3344,9 @@ h4.rules-h { font-size: 17px; font-weight: 800; margin: var(--sp-m) 0 var(--sp-x
 h5.rules-h, h6.rules-h { font-size: 13px; font-family: var(--font-body, inherit); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--navy); margin: var(--sp-l) 0 var(--sp-xxs); }
 .rules-h-n { font-variant-numeric: tabular-nums; color: var(--navy); font-weight: 800; font-size: .86em; }
 .rules-h-extra { margin-top: var(--sp-l); }
+/* FAQ questions: bold body-size line in sentence case, not an uppercase label. */
+.rules-faq-q { scroll-margin-top: 60px; margin-top: var(--sp-m); }
+.rules-faq-q > .rules-faq-h { display: block; font-family: var(--font-body, inherit); font-size: 16px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--fg1); line-height: 1.4; margin: 0 0 var(--sp-xs); }
 
 .rules-p { margin: 0 0 var(--sp-m); font-size: 16px; line-height: 1.65; color: var(--fg2); }
 .rules-p strong { color: var(--fg1); font-weight: 700; }

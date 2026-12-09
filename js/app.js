@@ -9,6 +9,7 @@ const App = (() => {
   let factionData = {};
   let sharedRulesDB = {};  // Global rules lookup from BSData (ship + weapon rules)
   let rulesWiki = null;    // Verbatim rulebook tree from data/rules-wiki.json (lazy)
+  let rulesFaq = null;     // TTCombat's current FAQ answers from data/rules-faq.json (lazy)
   let fleets = [];
   let currentFleet = null;
 
@@ -1460,6 +1461,32 @@ let activeGroupId = null;
     </section>`;
   }
 
+  // TTCombat's FAQ, from data/rules-faq.json (scripts/extract-rules-faq.py): the
+  // answers still current against the rulebook above. A group (Core Rules,
+  // Ships...) may hold named subgroups (one ship); a node with a body is a question.
+  function faqNode(node, depth) {
+    const lvl = Math.min(depth + 2, 6);
+    if ((node.body || []).length) {
+      return `<div class="rules-faq-q" id="rules-sec-${esc(node.id)}">
+        <h${lvl} class="rules-h rules-faq-h">${esc(node.heading)}</h${lvl}>
+        ${wikiBody(node.body)}
+      </div>`;
+    }
+    return `<div class="rules-sub rules-sub-d${depth}" id="rules-sec-${esc(node.id)}">
+      <h${lvl} class="rules-h">${esc(node.heading)}</h${lvl}>
+      ${(node.children || []).map(c => faqNode(c, depth + 1)).join('')}
+    </div>`;
+  }
+
+  function faqChapterHtml() {
+    const groups = (rulesFaq && rulesFaq.groups) || [];
+    if (!groups.length) return '';
+    return `<section class="rules-chapter" id="rules-sec-faq">
+      <h2 class="rules-chapter-title"><span class="rules-chapter-n"></span>FAQ</h2>
+      ${groups.map(g => faqNode(g, 1)).join('')}
+    </section>`;
+  }
+
   // The page-5 example ship card (extracted to assets/rules) above the legend
   // that names every abbreviation on it.
   function rulesCardBreakdownHtml() {
@@ -1484,6 +1511,12 @@ let activeGroupId = null;
         console.error('Failed to load rules wiki:', e);
         rulesWiki = { chapters: [], edition: '' };
       }
+      try {
+        rulesFaq = await (await fetch('data/rules-faq.json')).json();
+      } catch (e) {
+        console.error('Failed to load rules FAQ:', e);
+        rulesFaq = { groups: [] };
+      }
     }
 
     if (el.dataset.built !== '1') {
@@ -1493,9 +1526,11 @@ let activeGroupId = null;
       const nav = chapters.map(ch =>
         `<a class="rules-nav-item" data-target="rules-sec-${esc(ch.id)}" href="#rules/${esc(ch.id)}"><span class="rules-nav-n">${esc(ch.number)}</span><span class="rules-nav-t">${esc(ch.heading)}</span></a>`
       ).join('') +
+        ((rulesFaq && (rulesFaq.groups || []).length)
+          ? `<a class="rules-nav-item" data-target="rules-sec-faq" href="#rules/faq"><span class="rules-nav-n"></span><span class="rules-nav-t">FAQ</span></a>` : '') +
         `<a class="rules-nav-item" data-target="rules-sec-tokens" href="#rules/tokens"><span class="rules-nav-n"></span><span class="rules-nav-t">Tokens</span></a>`;
 
-      const doc = chapters.map(wikiChapter).join('') +
+      const doc = chapters.map(wikiChapter).join('') + faqChapterHtml() +
         `<section class="rules-chapter" id="rules-sec-tokens">
           <h2 class="rules-chapter-title"><span class="rules-chapter-n"></span>Tokens</h2>
           ${rulesTokensHtml()}
@@ -9391,6 +9426,10 @@ let activeGroupId = null;
   // this is the maintainer's best-effort interpretation of edition changes plus
   // the builder's own feature history. Newest first.
   const CHANGELOG = [
+    { date: '2026-12-09', title: 'TTCombat FAQ in Interactive Rules', items: [
+      'Interactive Rules: TTCombat’s FAQ v1.4.1 follows chapter 14, 140 answers in its own groups from Core Rules to Fleet Space Stations, linked to the rulebook like the chapters are.',
+      'Left out: the answers TTCombat has struck through, the product questions, and 7 answers the 2.4.1 rulebook now contradicts (Wing forming, damage allocation, Status tokens and Shield saves).'
+    ] },
     { date: '2026-12-09', title: 'End Round, objectives in Play mode, Overcharge in the side calculator', items: [
       'Play mode: End Round moves the round counter on, up to 6. It used to clear the activations and leave the round where it was.',
       'Play mode: your two Secondary Objectives sit above the Groups, in full. Click the bar to fold them down to their names.',
