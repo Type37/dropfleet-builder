@@ -5201,6 +5201,10 @@
   // What's New — TTCombat publishes no official changelog, so this is the
   // maintainer's interpretation. Mirrors the desktop changelog.
   const CHANGELOG = [
+    { date: '2026-12-09', title: 'Fewer lines', items: [
+      'Play mode cards drop the lines under the name, Spikes and orders, and the box around the weapons and launch tables.',
+      'The phone ship screen and Interactive Rules section headings lose their extra underlines; space separates them now.'
+    ] },
     { date: '2026-12-09', title: 'TTCombat FAQ in Interactive Rules', items: [
       'Interactive Rules: a new FAQ section after chapter 14 holds the 21 answers TTCombat added in FAQ v1.4 that the rulebook and cards don’t already give.',
       'Left out: answers from earlier FAQ editions, ones TTCombat has struck through, 12 the rulebook or a card already gives, and 7 the 2.4.1 rulebook now contradicts.'

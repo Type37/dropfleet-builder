@@ -531,7 +531,6 @@ button, a, input, select, textarea,
   gap: 4px;
   padding: var(--sp-m) var(--sp-l);
   background: var(--white);
-  border-bottom: 1px solid var(--stroke2);
 }
 .stat-cell-wide { grid-column: 1 / -1; }
 .stat-cell-wide .stat-value { font-size: 20px; }
@@ -579,7 +578,6 @@ button, a, input, select, textarea,
 .weapon-table {
   padding: var(--sp-m) var(--sp-l);
   background: var(--white);
-  border-bottom: 1px solid var(--stroke2);
 }
 
 .weapon-row {
@@ -1028,7 +1026,6 @@ button, a, input, select, textarea,
   justify-content: space-between;
   padding: var(--sp-m) var(--sp-l);
   background: var(--white);
-  border-bottom: 1px solid var(--stroke2);
 }
 
 .group-counter-label {
@@ -1344,7 +1341,6 @@ button, a, input, select, textarea,
   align-items: flex-start;
   padding: var(--sp-l);
   background: var(--white);
-  border-bottom: 1px solid var(--stroke2);
 }
 
 .detail-name {
@@ -2462,7 +2458,6 @@ body.sheet-open .sheet-scrim {
 .lore-card {
   padding: var(--sp-l);
   background: var(--paper);
-  border-top: 1px solid var(--stroke2);
 }
 .lore-label {
   /* Roboto Slab, a touch bigger, no wide tracking — matches the desktop card
@@ -2686,7 +2681,6 @@ body.sheet-open .sheet-scrim {
   font-size: var(--text-caption1);
   line-height: 1.5;
   color: var(--fg3);
-  border-top: 1px solid var(--stroke2);
   margin-top: var(--sp-s);
   background: var(--paper);
   /* Rides just above the fixed Create Fleet bar (156px tall, plus any
@@ -2786,7 +2780,7 @@ body.sheet-open .sheet-scrim {
 .play-bg-card.play-activated { opacity: .52; }
 .play-bg-header {
   display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-  padding: 8px var(--sp-m); border-bottom: 1px solid var(--stroke2);
+  padding: 8px var(--sp-m);
 }
 .play-ton-badge {
   font-size: 10px; font-weight: var(--weight-bold); text-transform: uppercase;
@@ -2818,7 +2812,7 @@ button.play-bg-admiral {
 /* Spike tracker */
 .play-spike-row {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 6px var(--sp-m); border-bottom: 1px solid var(--stroke3);
+  padding: 6px var(--sp-m);
 }
 .play-spike-label { font-size: 12px; color: var(--fg3); flex: 1; }
 .play-spike-sig {
@@ -2855,7 +2849,7 @@ button.play-bg-admiral {
 /* Orders row */
 .play-orders-row {
   display: flex; flex-wrap: wrap; gap: 4px;
-  padding: 6px var(--sp-m); border-bottom: 1px solid var(--stroke3);
+  padding: 6px var(--sp-m) 10px;
 }
 .play-order-chip {
   font-size: 11px; border: 1px solid var(--stroke1); border-radius: var(--radius-pill);
@@ -2935,9 +2929,9 @@ button.play-bg-admiral {
 /* Ship list */
 .play-ships { padding: var(--sp-s) 0; }
 .play-ship {
-  padding: 8px var(--sp-m); border-bottom: 1px solid var(--stroke3);
+  padding: 8px var(--sp-m);
 }
-.play-ship:last-child { border-bottom: none; }
+.play-ship + .play-ship { padding-top: 16px; }
 .play-ship.play-ship-destroyed { opacity: .42; }
 
 /* Ship name + hull tracker */
@@ -3044,6 +3038,7 @@ button.play-bg-admiral {
 .play-weapons { width: 100%; border-collapse: collapse; font-size: 11px; margin: 4px 0; }
 .play-weapons th { font-size: 10px; text-transform: uppercase; letter-spacing: .04em; color: var(--fg3); font-weight: var(--weight-semibold); padding: 2px 4px; text-align: left; border-bottom: 1px solid var(--stroke2); }
 .play-weapons td { padding: 3px 4px; vertical-align: top; border-bottom: 1px solid var(--stroke3); }
+.play-weapons tr:last-child td { border-bottom: none; }
 .play-wt-name { font-weight: var(--weight-medium); max-width: 100px; word-break: break-word; }
 .play-wt-num { text-align: center; white-space: nowrap; }
 .play-wt-special { color: var(--fg3); font-size: 10px; max-width: 80px; word-break: break-word; }
@@ -3339,7 +3334,8 @@ button.play-bg-admiral {
 .rules-sub { scroll-margin-top: calc(var(--header-h) + 48px); }
 .rules-sub-d2, .rules-sub-d3, .rules-sub-d4, .rules-sub-d5 { margin-left: 2px; padding-left: var(--sp-s); }
 .rules-h { display: flex; align-items: baseline; gap: var(--sp-xs); font-family: var(--font-display); font-weight: 700; color: var(--fg1); line-height: 1.2; }
-h3.rules-h { font-size: 20px; color: var(--navy); margin: var(--sp-l) 0 var(--sp-s); padding-bottom: 4px; border-bottom: 2px solid var(--navy); }
+/* No underline: the chapter title carries the one bar; space above marks a section. */
+h3.rules-h { font-size: 20px; color: var(--navy); margin: var(--sp-xxl) 0 var(--sp-s); }
 h4.rules-h { font-size: 17px; font-weight: 800; margin: var(--sp-m) 0 var(--sp-xs); }
 h5.rules-h, h6.rules-h { font-size: 13px; font-family: var(--font-body, inherit); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--navy); margin: var(--sp-l) 0 var(--sp-xxs); }
 .rules-h-n { font-variant-numeric: tabular-nums; color: var(--navy); font-weight: 800; font-size: .86em; }

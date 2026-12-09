@@ -1127,8 +1127,6 @@ h1, h2, h3, h4, h5, h6 {
   text-transform: none;
   letter-spacing: 0.01em;
   color: var(--ink-muted);
-  border-bottom: 1px solid var(--stroke);
-  padding-bottom: var(--sp-xs);
   margin-bottom: var(--sp-xs);
 }
 .settings-toggle {
@@ -2686,6 +2684,9 @@ h1, h2, h3, h4, h5, h6 {
   vertical-align: middle;
 }
 .launch-table tr:last-child td { border-bottom: none; }
+/* Inside a Play mode card the card is the frame; the weapons table there has
+   no box either. */
+.play-bg-card .launch-table { border: 0; border-radius: 0; }
 .launch-table .lt-launch {
   text-align: center;
   font-weight: var(--weight-heavy);
@@ -3134,7 +3135,6 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.7;
   color: var(--ink-muted);   /* grayed to match the namesake (AA: 5:1+) */
   background: var(--paper-alt);
-  border-top: 1px solid var(--stroke-light);
 }
 .ship-lore-text p { margin: 0 0 0.7em; }
 .ship-lore-text p:last-child { margin-bottom: 0; }
@@ -6272,9 +6272,7 @@ h1, h2, h3, h4, h5, h6 {
   text-transform: none;
   letter-spacing: 0.01em;
   color: var(--ink-muted);
-  margin-bottom: var(--sp-md);
-  padding-bottom: var(--sp-xs);
-  border-bottom: 1px solid var(--stroke-light);
+  margin-bottom: var(--sp-sm);
 }
 .overview-groups {
   display: flex;
@@ -6743,8 +6741,6 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--ink-muted);
   margin-top: var(--sp-xl);
   margin-bottom: var(--sp-sm);
-  padding-bottom: var(--sp-xs);
-  border-bottom: 1px solid var(--stroke-light);
 }
 
 .detail-rules-list {
@@ -7449,7 +7445,7 @@ body[data-view="builder"] .game-info-footer {
 .calc-seg-btn.on { background: var(--navy); border-color: var(--navy); color: #fff; }
 .calc-seg-btn:disabled { opacity: .45; cursor: default; }
 .calc-modgroup { margin-top: var(--sp-xs); }
-.calc-modgroup-head { font-family: var(--font-condensed); text-transform: uppercase; letter-spacing: .05em; font-size: 10px; color: var(--gold-dark); margin-bottom: 1px; border-bottom: 1px solid var(--stroke-light); }
+.calc-modgroup-head { font-family: var(--font-condensed); text-transform: uppercase; letter-spacing: .05em; font-size: 10px; color: var(--gold-dark); margin-bottom: 1px; }
 .calc-preset-hint { font-size: 11px; color: var(--ink-faint); margin-top: 3px; }
 .calc-linkbtn { background: none; border: 0; padding: 0; color: var(--gold-dark); font: inherit; font-size: 11px; cursor: pointer; text-decoration: underline; }
 .calc-weapon-compact .calc-weapon-head { gap: 6px; }
@@ -7502,7 +7498,6 @@ body[data-view="builder"] .game-info-footer {
   display: flex; flex-direction: column; gap: 8px;
   padding: var(--sp-sm) var(--sp-md);
   background: var(--paper-warm);
-  border-bottom: 1px solid var(--stroke);
   margin-bottom: var(--sp-md);
 }
 .play-round-ctrl { display: flex; align-items: center; gap: var(--sp-sm); }
@@ -7544,7 +7539,7 @@ body[data-view="builder"] .game-info-footer {
 .play-bg-card.play-activated { opacity: 0.45; }
 .play-bg-header {
   display: flex; align-items: center; gap: var(--sp-sm);
-  padding: var(--sp-sm) var(--sp-md); border-bottom: 1px solid var(--stroke);
+  padding: var(--sp-sm) var(--sp-md);
   background: var(--paper-warm);
 }
 .play-ton-badge {
@@ -7585,7 +7580,7 @@ button.play-bg-admiral:hover { color: var(--ink); }
 .play-act-btn.play-done { background: rgba(62,153,69,0.12); color: var(--success); border-color: rgba(62,153,69,0.4); }
 .play-orders-row {
   display: flex; gap: var(--sp-xs); flex-wrap: wrap;
-  padding: var(--sp-xs) var(--sp-md); border-bottom: 1px solid var(--stroke-light);
+  padding: var(--sp-xs) var(--sp-md) var(--sp-sm);
 }
 .play-order-chip {
   font-size: 11px; padding: 3px 9px; border-radius: 20px;
@@ -7678,7 +7673,7 @@ html[data-theme="dark"] .play-payload-tag { color: #b79ae0; background: rgba(183
 }
 .play-ships { padding: var(--sp-sm) var(--sp-md); display: flex; flex-direction: column; }
 .play-ship { display: flex; flex-direction: column; gap: var(--sp-xs); padding: var(--sp-sm) 0; }
-.play-ship + .play-ship { border-top: 1px solid var(--stroke-light); }
+.play-ship + .play-ship { margin-top: var(--sp-sm); }
 .play-ship-nameline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .play-ship-name {
   font-size: 13px; font-weight: 700; font-family: var(--font-condensed);
@@ -7773,7 +7768,7 @@ html[data-theme="dark"] .play-hull-plus:hover { color: #81c784; }
 .play-wt-off .play-wt-name { text-decoration: line-through; }
 .play-weapons {
   width: 100%; border-collapse: collapse; font-size: 11px;
-  border: 1px solid var(--stroke-light); border-radius: var(--radius-sm); overflow: hidden; margin-top: 2px;
+  margin-top: 2px;
 }
 .play-weapons th {
   background: var(--paper-warm); color: var(--ink-faint); font-weight: 600;
@@ -7844,8 +7839,7 @@ html[data-theme="dark"] .play-corruptor-label { color: #ce93d8; background: rgba
 /* ── Play: spike row ── */
 .play-spike-row {
   display: flex; align-items: center; gap: var(--sp-sm);
-  padding: var(--sp-xs) var(--sp-md);
-  border-bottom: 1px solid var(--stroke-light);
+  padding: var(--sp-sm) var(--sp-md) var(--sp-xs);
 }
 .play-spike-label {
   font-size: 10px; font-family: var(--font-condensed); font-weight: 600;
@@ -8054,9 +8048,10 @@ html[data-theme="dark"] .play-launch-val { color: #64b5f6; background: rgba(100,
    body — deeper headings read as a bold navy label, the section number carrying
    the hierarchy the way the book itself does. */
 .rules-h { display: flex; align-items: baseline; gap: var(--sp-sm); font-family: var(--font-display); font-weight: 700; color: var(--ink); line-height: 1.2; }
-/* Section (h3): the one heading rule kept — a navy bar marking each major
-   section so the eye catches them when flipping through. */
-h3.rules-h { font-size: 26px; color: var(--navy); margin: var(--sp-2xl) 0 var(--sp-md); padding-bottom: 5px; border-bottom: 2px solid var(--navy); }
+/* Section (h3): no underline. The chapter title already carries the one bar,
+   and a second bar under every section stacked two rules at each chapter's
+   start; navy, size and the space above mark a section instead. */
+h3.rules-h { font-size: 26px; color: var(--navy); margin: var(--sp-2xl) 0 var(--sp-md); }
 /* Subsection (h4): no underline — size, weight and the section number carry it,
    so the page isn't a ladder of rules to scan past. */
 h4.rules-h { font-size: 21px; font-weight: 800; margin: var(--sp-xl) 0 var(--sp-sm); }

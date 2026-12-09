@@ -5,6 +5,23 @@ Long form, newest first. The short version is the What's New panel in the app.
 TTCombat publishes no official changelog, so dated edition notes are my reading
 of what changed between stats PDFs.
 
+### 2026-12-09: Fewer lines
+
+An audit measured every line each screen draws, desktop and phone, and
+removed the ones spacing already does the job of.
+
+- **Play mode.** Each card lost its lines under the header, Spikes and the
+  orders, the box round the weapons table (and the launch table) inside the
+  card, the line between ships of one group, and the line under the score
+  header. 63 lines on the desktop Play screen down to 16, all card edges.
+- **Phone ship screen.** No lines under the name, group size and stats, and
+  no doubled line between the weapons table and Lore.
+- **Interactive Rules.** Section headings (h3) lose their navy underline, so a
+  chapter no longer opens with two stacked bars; the chapter bar stays.
+- **Smaller.** Settings group titles, builder and ship popup section labels,
+  calculator sub-headings, the lore text inside its box, and the phone footer's
+  top line (it sat 8px under the last list row).
+
 ### 2026-12-09: TTCombat FAQ in Interactive Rules
 
 - **FAQ chapter.** `data/rules-faq.json`, lifted by `scripts/extract-rules-faq.py`
