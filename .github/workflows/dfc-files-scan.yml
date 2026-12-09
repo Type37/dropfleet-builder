@@ -20,10 +20,13 @@ name: Watch for DFC data changes
 
 on:
   # The 2nd weekday (Mon-Fri) of each month always falls on the 2nd, 3rd or 4th.
-  # Cron cannot say "2nd weekday", so it fires on all three and the `when` job
-  # lets only the right one through. Run it by hand any time from the Actions tab.
+  # Cron cannot say "2nd weekday", so it fires daily from the 2nd to the 7th and
+  # the `when` job lets through the first firing on or after that day. The days
+  # after are spares: GitHub dropped the 2 December 2026 firing outright, and the
+  # 3rd and 4th, running late, were turned away, so December never updated.
+  # Run it by hand any time from the Actions tab.
   schedule:
-    - cron: '39 8 2-4 * *'
+    - cron: '39 8 2-7 * *'
   workflow_dispatch:
     inputs:
       test_alert:
@@ -51,16 +54,28 @@ jobs:
     outputs:
       go: ${{ steps.day.outputs.go }}
     steps:
-      - name: Is today the 2nd weekday of the month?
+      - name: Is this month's update due?
         id: day
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           today=$(date -u +%-d); month=$(date -u +%Y-%m); n=0
           for d in $(seq 1 "$today"); do
             [ "$(date -u -d "$month-$d" +%u)" -le 5 ] && n=$((n + 1))
           done
-          if [ "$(date -u +%u)" -le 5 ] && [ "$n" -eq 2 ]; then echo "go=true"; else echo "go=false"; fi >> "$GITHUB_OUTPUT"
           echo "weekday number $n of the month"
+          if [ "$n" -lt 2 ]; then echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # On or after the 2nd weekday: go, unless an earlier scheduled run this
+          # month already got past this gate (its watch job ran or is running).
+          ran=0
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/dfc-files-scan.yml/runs?event=schedule&created=%3E%3D$month-01&per_page=20" \
+                        --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | .id"); do
+            c=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '[.jobs[] | select(.name == "watch" and .conclusion != "skipped")] | length')
+            ran=$((ran + ${c:-0}))
+          done
+          echo "scheduled runs this month that reached the watch job: $ran"
+          if [ "$ran" -eq 0 ]; then echo "go=true"; else echo "go=false"; fi >> "$GITHUB_OUTPUT"
 
       # GitHub switches off schedules in a public repo after 60 days without
       # activity, and a month with nothing new commits nothing. Enabling the
