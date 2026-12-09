@@ -289,7 +289,7 @@
           <label class="calc-field calc-field-sm"><span>${r.bomber ? 'Bombers' : 'Number'}</span><input type="number" min="1" max="40" class="calc-num"${r.active ? '' : ' disabled'} value="${r.wsit.number}" onchange="Calc.setWsit('${scope}',${idx},'number',this.value)"></label>
           <label class="calc-field calc-field-sm"><span>Calypso</span><input type="number" min="-4" max="4" class="calc-num"${r.active ? '' : ' disabled'} value="${r.wsit.calypso}" onchange="Calc.setWsit('${scope}',${idx},'calypso',this.value)"></label>
           ${teleAllowed(scope) ? `<label class="calc-flag" title="Resistance Galileo: one weapon crits one easier"><input type="checkbox"${r.wsit.telescope ? ' checked' : ''}${r.active ? '' : ' disabled'} onchange="Calc.setWsit('${scope}',${idx},'telescope',this.checked)"><span>Telescope</span></label>` : ''}
-          <label class="calc-flag"><input type="checkbox"${r.wsit.overcharging ? ' checked' : ''}${(r.active && r.overcharge) ? '' : ' disabled'} onchange="Calc.setWsit('${scope}',${idx},'overcharging',this.checked)"><span>Overcharging</span></label>
+          <label class="calc-flag" title="${r.overcharge ? 'Double this weapon\'s Damage for this activation' : 'Tick Overcharge above to allow this'}"><input type="checkbox"${r.wsit.overcharging ? ' checked' : ''}${(r.active && r.overcharge) ? '' : ' disabled'} onchange="Calc.setWsit('${scope}',${idx},'overcharging',this.checked)"><span>Overcharging</span></label>
           <label class="calc-flag"><input type="checkbox"${r.wsit.sustaining ? ' checked' : ''}${(r.active && r.sustained) ? '' : ' disabled'} onchange="Calc.setWsit('${scope}',${idx},'sustaining',this.checked)"><span>Sustaining</span></label>
         </div>
       </div>`;
@@ -318,6 +318,13 @@
   function compactWeaponRow(s, scope, idx) {
     const r = s.weapons[idx];
     const chips = ruleChipsText(r).map(t => `<span class="calc-chip">${esc(t)}</span>`).join('');
+    // The card's stats are fixed here, but Overcharge and Sustained Fire are the
+    // firing player's choice each activation, so the side panel offers them too
+    // (issue #16: an Overcharge gun could not be fired overcharged from the builder).
+    const oc = r.overcharge && r.wsit.overcharging;
+    const choices = [];
+    if (r.overcharge) choices.push(`<label class="calc-flag" title="Overcharge: double this weapon's Damage for this activation"><input type="checkbox"${r.wsit.overcharging ? ' checked' : ''}${r.active ? '' : ' disabled'} onchange="Calc.setWsit('${scope}',${idx},'overcharging',this.checked)"><span>Overcharging</span></label>`);
+    if (r.sustained) choices.push(`<label class="calc-flag" title="Sustained Fire"><input type="checkbox"${r.wsit.sustaining ? ' checked' : ''}${r.active ? '' : ' disabled'} onchange="Calc.setWsit('${scope}',${idx},'sustaining',this.checked)"><span>Sustaining</span></label>`);
     return `
       <div class="calc-weapon calc-weapon-compact${r.active ? '' : ' calc-weapon-off'}">
         <div class="calc-weapon-head">
@@ -326,8 +333,9 @@
           ${r.arc ? `<span class="calc-weapon-arc" title="Firing arc">${esc(r.arc)}</span>` : ''}
           <button class="calc-weapon-del" title="Remove" onclick="Calc.removeWeapon('${scope}',${idx})"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
         </div>
-        <div class="calc-compact-stats"><span>Att <b>${r.attack}${r.wsit.number > 1 && !r.bomber ? ' ×' + r.wsit.number : ''}</b></span><span>Lock <b>${r.lock}+</b></span><span>Dmg <b>${r.damage}${r.type}</b></span></div>
+        <div class="calc-compact-stats"><span>Att <b>${r.attack}${r.wsit.number > 1 && !r.bomber ? ' ×' + r.wsit.number : ''}</b></span><span>Lock <b>${r.lock}+</b></span><span>Dmg <b>${oc ? r.damage * 2 : r.damage}${r.type}</b>${oc ? ' (doubled)' : ''}</span></div>
         ${chips ? `<div class="calc-weapon-chips">${chips}</div>` : ''}
+        ${choices.length ? `<div class="calc-wsit">${choices.join('')}</div>` : ''}
       </div>`;
   }
   function weaponsPanel(s, scope) {

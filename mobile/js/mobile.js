@@ -4646,6 +4646,23 @@
   function mShowPlayPassInfo() {
     showSheet('Pass Tokens', '<p>Determine how many Groups each player has on the table, plus any the Scenario states may deploy this turn. If a player has two fewer Groups than the player with the most, they generate a Pass token. For each additional Group fewer, they generate another Pass token.</p><p>Pass tokens do not persist after the Activation Phase.</p>');
   }
+  // The two Secondary Objectives chosen in the builder, in view during the game
+  // (issue #12). Names stay on show when folded; the fold is remembered per device.
+  let _mPlayObjFolded = false;
+  try { _mPlayObjFolded = localStorage.getItem('dfc_play_obj_folded') === '1'; } catch (e) {}
+  function mPlayObjectivesHtml() {
+    const sel = (mPlayFleet && mPlayFleet.secondaryObjectives) || [];
+    const chosen = SECONDARY_OBJECTIVES.filter(o => sel.includes(o.name));
+    if (!chosen.length) return '';
+    return `<details class="play-objectives"${_mPlayObjFolded ? '' : ' open'} ontoggle="App.mPlayObjFold(!this.open)">
+      <summary class="play-obj-summary"><span class="play-obj-label">Secondary Objectives</span>${chosen.map(o => `<span class="play-obj-chip">${esc(o.name)}</span>`).join('')}</summary>
+      <div class="play-obj-list">${chosen.map(o => `<div class="play-obj-item"><div class="play-obj-name">${esc(o.name)}</div><div class="play-obj-desc">${esc(o.description)}</div></div>`).join('')}</div>
+    </details>`;
+  }
+  function mPlayObjFold(folded) {
+    _mPlayObjFolded = !!folded;
+    try { localStorage.setItem('dfc_play_obj_folded', folded ? '1' : '0'); } catch (e) {}
+  }
   function renderMobilePlay() {
     const el = document.getElementById('play-content');
     if (!mPlayFleet || !mPlayState) { el.innerHTML = '<div class="play-empty">No fleet loaded.</div>'; return; }
@@ -4699,6 +4716,7 @@
           <button class="play-end-round-btn" onclick="App.mPlayEndRound()">End Round</button>
         </div>
       </div>
+      ${mPlayObjectivesHtml()}
       ${toolbar}
       <div class="play-bgs" style="padding:var(--sp-m);padding-bottom:88px">${bgCards}</div>`;
   }
@@ -5006,9 +5024,13 @@
     mPlayState.round = Math.max(1, Math.min(6, mPlayState.round + delta));
     mSavePlayState(); renderMobilePlay();
   }
+  // End Round closes the round: every Group may activate again and the counter
+  // moves on (issue #11: it used to clear activations and leave the round where it was).
+  // Round 6 is the last, so it stays there.
   function mPlayEndRound() {
     if (!mPlayState) return;
     Object.values(mPlayState.battlegroups).forEach(b => { b.activated = false; });
+    mPlayState.round = Math.min(6, (mPlayState.round || 1) + 1);
     mSavePlayState(); renderMobilePlay();
   }
   function mPlayChangeVP(delta) {
@@ -5155,6 +5177,10 @@
   // What's New — TTCombat publishes no official changelog, so this is the
   // maintainer's interpretation. Mirrors the desktop changelog.
   const CHANGELOG = [
+    { date: '2026-12-09', title: 'End Round and objectives in Play mode', items: [
+      'Play mode: End Round moves the round counter on, up to 6. It used to clear the activations and leave the round where it was.',
+      'Play mode: your two Secondary Objectives sit above the Groups, in full. Tap the bar to fold them down to their names.'
+    ] },
     { date: '2026-11-24', title: 'New Orleans crew', items: [
       'Lore: the New Orleans Strike Carrier lists its permanent UCMF crew, 200 in all: Admiralty Staff, Colonial Marines, Fleet Air Arm aircrew and the rest of the ship\u2019s company.'
     ] },
@@ -7784,7 +7810,7 @@
     overflow, fleetOverflow, openSettingsSheet, deleteFleetPrompt, duplicateFleet, shareFleet, copyFleetText, copyFleetJSON, exportPdf, exportAllFleets, openLastImported,
     openCollection, collectionSelectFaction, collectionAdjust, collectionPhoto, collectionPhotoRemove,
     importFleetPrompt, doImportText,
-    openMobilePlay, renderMobilePlay, mShowPlayPassInfo, mShowPlayAbilities,mPlayChangeRound, mPlayEndRound, mPlayChangeVP, mPlayChangeOppVP, mPlaySpikeChange, mPlaySetOrder, mPlaySetOrderAndShow, mPlayOrderDown, mPlayOrderMove, mPlayOrderUp, mPlayOrderCancel, mPlayToggleActivation, mPlayHullChange, mPlayCripChange, mPlayCripToggle, mPlayToggleCripPanel, mPlayCorruptorChange,
+    openMobilePlay, renderMobilePlay, mShowPlayPassInfo, mShowPlayAbilities,mPlayChangeRound, mPlayEndRound, mPlayObjFold, mPlayChangeVP, mPlayChangeOppVP, mPlaySpikeChange, mPlaySetOrder, mPlaySetOrderAndShow, mPlayOrderDown, mPlayOrderMove, mPlayOrderUp, mPlayOrderCancel, mPlayToggleActivation, mPlayHullChange, mPlayCripChange, mPlayCripToggle, mPlayToggleCripPanel, mPlayCorruptorChange,
     mPlayToggleReorder, mPlayMoveGroup, mPlayToggleCollapse, mPlayCollapseAll,
     openSyncModal, closeSyncModal, renderSyncBody, syncGenerate, syncLookup, syncDoJoin, syncNow, syncCopyToken, syncStop, syncDeleteRemote,
     syncSignOut, syncAdoptToken, syncDiscordSignIn, syncDiscordSignOut,

@@ -8237,3 +8237,30 @@ h5.rules-h, h6.rules-h { font-size: 15px; font-family: var(--font-body); font-we
   .units-print { margin-left: 0; }
   .units-grid .ship-card-image { width: 88px; height: 88px; }
 }
+
+/* ── Play: the fleet's Secondary Objectives (issue #12). Names in the summary,
+   full text below; folding keeps the names on show. ── */
+.play-objectives {
+  border: 1px solid var(--gold-line); border-radius: var(--radius-md);
+  background: var(--gold-subtle); margin-bottom: var(--sp-sm);
+}
+.play-obj-summary {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-xs);
+  padding: var(--sp-xs) var(--sp-sm); cursor: pointer;
+}
+.play-obj-label {
+  font-family: var(--font-condensed); font-size: 11px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink-muted); margin-right: var(--sp-xs);
+}
+.play-obj-chip { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--gold-dark); }
+.play-obj-chip + .play-obj-chip::before { content: "and "; font-weight: normal; color: var(--ink-muted); }
+.play-objectives[open] .play-obj-chip { display: none; }
+.play-objectives[open] .play-obj-label { color: var(--ink); }
+.play-obj-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-sm); padding: 0 var(--sp-sm) var(--sp-sm); }
+.play-obj-name { font-family: var(--font-display); font-weight: var(--weight-bold); color: var(--gold-dark); margin-bottom: 2px; }
+.play-obj-desc { font-size: var(--text-sm); color: var(--ink-muted); line-height: 1.5; }
+@media (max-width: 700px) { .play-obj-list { grid-template-columns: 1fr; } }
+.play-obj-summary { list-style: none; }
+.play-obj-summary::-webkit-details-marker { display: none; }
+.play-obj-summary::after { content: "\25B8"; margin-left: auto; color: var(--ink-muted); transition: transform var(--duration-fast); }
+.play-objectives[open] .play-obj-summary::after { transform: rotate(90deg); }

@@ -5,6 +5,24 @@ Long form, newest first. The short version is the What's New panel in the app.
 TTCombat publishes no official changelog, so dated edition notes are my reading
 of what changed between stats PDFs.
 
+### 2026-12-09: End Round, objectives in Play mode, Overcharge in the side calculator
+
+From the open issues.
+
+- **End Round (#11).** `playEndRound` and `mPlayEndRound` cleared every
+  Group's activation and never touched `round`, so the counter sat on 1 unless
+  you pressed its plus. End Round now adds one, stopping at 6.
+- **Objectives panel (#12).** The fleet's two Secondary Objectives show above
+  the Groups in Play mode on desktop and mobile, name and full text. The bar
+  folds to the names alone; the fold is remembered per device
+  (`dfc_play_obj_folded`). A fleet with none chosen shows nothing.
+- **Overcharge (#16).** The full calculator already had an Overcharging tick.
+  The builder's side calculator shows roster weapons read-only, so an Overcharge
+  gun could not be fired overcharged there. It now offers Overcharging, and
+  Sustaining for Sustained Fire weapons, and prints the doubled Damage. In the
+  full calculator, a greyed Overcharging tick explains that Overcharge must be
+  ticked first.
+
 ### 2026-11-24: New Orleans crew
 
 The New Orleans Strike Carrier's lore panel lists its permanent UCMF crew:
