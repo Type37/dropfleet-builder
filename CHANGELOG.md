@@ -180,7 +180,7 @@ Space Station Features (page 2 of the sheet) to `fleet-index.json` as
 `stationFeatures`, and gives every faction station a rule per built-in
 Feature named in its Hardpoints, with saves, Hull and effect. Stations that
 may buy more get the whole list with points. Buying extra Features in the
-picker is still the open station design item in `docs/2.4-STAGING.md`.
+picker is still the open station design item in `docs/2.4-RELEASE.md`.
 
 Rearm on every faction's civilian resupply ship reads "affected by Rearm
 once". Calculator presets: Bioficer Lightvice Attack 4, Battleship Scythe

@@ -201,10 +201,10 @@ jobs:
           r = json.load(open('auto-update-report.json')) if os.path.exists('auto-update-report.json') else {}
           files = r.get('files') or []
           import subprocess
-          staged = subprocess.run(['git', 'diff', '--name-only', 'HEAD'], capture_output=True, text=True).stdout.split()
+          changed = subprocess.run(['git', 'diff', '--name-only', 'HEAD'], capture_output=True, text=True).stdout.split()
           if files:
               title = 'TTCombat update: ' + ', '.join(f.rsplit('.', 1)[0] for f in files)
-          elif staged == ['scripts/card-audit-baseline.json']:
+          elif changed == ['scripts/card-audit-baseline.json']:
               title = "Card audit: record the current PDFs' fingerprints"
           else:
               title = 'Data brought back in line with the cards'
